@@ -47,6 +47,8 @@ python app.py
 
 Open `http://127.0.0.1:5000`. A fresh SQLite database is created automatically. The database is deliberately not included in this package, so the six illustrative profiles are seeded on first launch.
 
+The trained model binary is intentionally not committed. The app can start without it, but model status will report unavailable and fresh-CSV scoring requires you to generate `models/adoption_model.joblib` from the permitted historical training data or run the Notebook first; see the binary note below.
+
 For Windows, run `setup.cmd` once and then `run.cmd`.
 
 ## Score a fresh CSV
