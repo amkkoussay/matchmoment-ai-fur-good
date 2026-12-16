@@ -564,14 +564,24 @@ def score_raw_animals():
         raw = uploaded.stream.read()
         if not raw:
             raise ValueError("The CSV file is empty.")
-        frame = pd.read_csv(io.BytesIO(raw))
-        if frame.empty:
-            raise ValueError("The CSV has a header but no animal rows.")
-        if len(frame) > 500:
-            raise ValueError("Upload at most 500 animal rows at a time in the public demo.")
-        normalized_headers = [str(column).strip().lower() for column in frame.columns]
+        csv_text = raw.decode("utf-8-sig")
+        header_reader = csv.reader(io.StringIO(csv_text))
+        raw_headers = next((row for row in header_reader if row), [])
+        if not raw_headers:
+            raise ValueError("The CSV needs a header row.")
+        normalized_headers = [str(column).strip().lower() for column in raw_headers]
+        if any(not column for column in normalized_headers):
+            raise ValueError("The CSV contains an empty column name.")
         if len(normalized_headers) != len(set(normalized_headers)):
             raise ValueError("The CSV contains duplicate column names after case/space normalization.")
+
+        frame = pd.read_csv(io.StringIO(csv_text))
+        if frame.empty:
+            raise ValueError("The CSV has a header but no animal rows.")
+        if len(normalized_headers) != len(frame.columns):
+            raise ValueError("The CSV header could not be parsed consistently.")
+        if len(frame) > 500:
+            raise ValueError("Upload at most 500 animal rows at a time in the public demo.")
         with db() as conn:
             if not _consume_rate_limit(conn, "model_upload", limit=8, window_hours=24):
                 return jsonify({"error": "This network has reached the daily model-upload limit for the public demo. Please try again later."}), 429
