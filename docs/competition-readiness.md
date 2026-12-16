@@ -20,14 +20,14 @@ Official brief: <https://www.kaggle.com/competitions/petfinder-ai-fur-good>.
 
 | Requirement | Status | What is true today |
 |---|---|---|
-| Working product | **Local prototype works** | Flask demo, fresh CSV scoring, capped allocation preview, community engagement simulation, cost calculator. It has not been hosted publicly. |
+| Working product | **Public demo available** | The Vercel demo is reachable. The repository does not verify durable storage for its SQLite state, so treat uploads and engagement totals as temporary and use synthetic inputs only. |
 | Data science | **Model integrated** | Historical PetFinder Adoption Prediction (2019) data, not AI Fur Good starter data. Model targets non-adoption within 100 days; not donation propensity. |
 | Reproducible Notebook | **Draft included** | Notebook source is updated with external-data provenance and reduced CV parallelism. It still must be attached to the correct Kaggle data input, run end-to-end, and published. |
 | Community-to-funding | **Simulation only** | Actions, points, sponsor pool, and match values are simulated. No sponsor, payment provider, payout, or recipient is connected. |
 | Shelter impact | **Not validated** | Six fictional Malaysian demo profiles and invented operating inputs; no shelter partner or need evidence. |
 | Abuse controls | **Basic friction implemented** | CSRF, signed anonymous session, HMAC session identifier, duplicate prevention, and rate limits. No identity proof, CAPTCHA, or robust bot detection. |
 | Cost and margin | **Scenario only** | The cost calculator is editable; no production host bill, measured inference load, or verified funding estimate exists. |
-| Submission media | **Partially prepared** | Write-up draft, 2:40 storyboard, and an AI-generated cover image are included. Product screenshots and the final walkthrough video must be captured from the deployed app; the Kaggle media gallery is not published. |
+| Submission media | **Partially prepared** | Write-up draft, 2:40 storyboard, and an AI-generated cover image are included. The README says deployed-demo screenshots were captured, but they are not included in this repository. The final walkthrough video and Kaggle media gallery are still pending. |
 
 ## What the product actually does
 
@@ -63,7 +63,7 @@ The classifier is not a donation model. The allocation formula is not learned. T
 - [ ] Confirm permissions and terms for the legacy external dataset.
 - [ ] Run the notebook end-to-end, publish the public Notebook, and link it from the Writeup.
 - [ ] Publish the repository without raw competition CSVs, credentials, or private database files.
-- [ ] Deploy the demo and test on new inputs from a separate browser/session.
+- [ ] Re-check the deployed demo with a fresh browser session and synthetic CSV input; verify persistence before describing the stateful workflow as reliable.
 - [ ] Measure hosting and inference cost per 1,000 active users and state how it was measured.
 - [ ] Verify the first payer, recipient and funding path; label every simulated hook.
 - [ ] Capture product screenshots and cover image; record YouTube walkthrough ≤3 minutes.
