@@ -14,7 +14,7 @@ async function api(url, options={}) {
   }
   const response = await fetch(url, requestOptions);
   const data = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(data.error || 'Something went wrong.');
+  if (!response.ok) throw new Error(data.error || data.message || `Request failed (${response.status}).`);
   return data;
 }
 async function initializeDemoSession() {
@@ -80,7 +80,13 @@ function renderPlan(plan, target='allocationResult') {
   else $('allocationResult').innerHTML = html;
 }
 async function loadModelStatus() {
-  const status = await api('/api/model/status');
+  let status;
+  try {
+    status = await api('/api/model/status');
+  } catch (err) {
+    // A broken or incompatible model must not prevent the rest of the dashboard from loading.
+    status = {available:false, message:err.message || 'The model artifact could not be loaded.'};
+  }
   const title = $('modelConnectionTitle');
   const text = $('modelConnectionText');
   const meta = $('modelConnectionMeta');
