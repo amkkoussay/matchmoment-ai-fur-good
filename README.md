@@ -6,7 +6,7 @@
 
 ## What works in this build
 
-1. **Fresh-input ML inference.** Upload a CSV with the 19 PetFinder tabular features. The bundled `HistGradientBoostingClassifier` scores each row and stores the output against one of the six fictional Malaysian demo profiles. The app returns a downloadable result CSV.
+1. **Fresh-input ML inference.** Upload a CSV with the 19 PetFinder tabular features. When the trained artifact is installed, its `HistGradientBoostingClassifier` scores each row and stores the output against one of the six fictional Malaysian demo profiles. The app returns a downloadable result CSV.
 2. **Transparent prioritization.** The allocator combines supply-runway urgency (40%), average adoption risk (35%), funding gap (15%), and campaign reach (10%). It shows allocations under each profile's cap and displays any unused pool. This is a product rule, not a learned donation model.
 3. **Community-engagement sandbox.** Visitors can save, share, or support an animal. The app deduplicates repeated actions, applies per-session and per-network limits, and calculates a simulated sponsor match within a fixed pool. No money moves.
 4. **Cost scenario calculator.** Hosting and inference assumptions are editable. Results are planning estimates only; no production hosting bill has been measured.
@@ -14,7 +14,7 @@
 
 ## Model and evidence
 
-The bundled artifact is trained on the **2019 PetFinder Adoption Prediction** competition's historical tabular training data. It is external legacy data, **not** the starter dataset supplied by the new AI Fur Good hackathon. AI Fur Good's description allows external data, but the source competition's use terms still apply. The source CSV is not redistributed in this public project package.
+The artifact used for hosted inference was trained on the **2019 PetFinder Adoption Prediction** competition's historical tabular training data. The serialized model binary is not included in this GitHub source snapshot. It is external legacy data, **not** the starter dataset supplied by the new AI Fur Good hackathon. AI Fur Good's description allows external data, but the source competition's use terms still apply. The source CSV is not redistributed in this public project package.
 
 - Training rows: **14,993**.
 - Features: **19 numeric-coded tabular fields**.
@@ -46,6 +46,8 @@ python app.py
 ```
 
 Open `http://127.0.0.1:5000`. A fresh SQLite database is created automatically. The database is deliberately not included in this package, so the six illustrative profiles are seeded on first launch.
+
+The trained model binary is intentionally not committed. The app can start without it, but model status will report unavailable and fresh-CSV scoring requires you to generate `models/adoption_model.joblib` from the permitted historical training data or run the Notebook first; see the binary note below.
 
 For Windows, run `setup.cmd` once and then `run.cmd`.
 
