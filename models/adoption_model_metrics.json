@@ -1,0 +1,153 @@
+{
+  "artifact_version": 3,
+  "model_name": "hist_gb",
+  "features": [
+    "Type",
+    "Age",
+    "Breed1",
+    "Breed2",
+    "Gender",
+    "Color1",
+    "Color2",
+    "Color3",
+    "MaturitySize",
+    "FurLength",
+    "Vaccinated",
+    "Dewormed",
+    "Sterilized",
+    "Health",
+    "Quantity",
+    "Fee",
+    "State",
+    "VideoAmt",
+    "PhotoAmt"
+  ],
+  "feature_ranges": {
+    "Type": [
+      1,
+      2
+    ],
+    "Age": [
+      0,
+      255
+    ],
+    "Breed1": [
+      0,
+      307
+    ],
+    "Breed2": [
+      0,
+      307
+    ],
+    "Gender": [
+      1,
+      3
+    ],
+    "Color1": [
+      1,
+      7
+    ],
+    "Color2": [
+      0,
+      7
+    ],
+    "Color3": [
+      0,
+      7
+    ],
+    "MaturitySize": [
+      1,
+      4
+    ],
+    "FurLength": [
+      1,
+      3
+    ],
+    "Vaccinated": [
+      1,
+      3
+    ],
+    "Dewormed": [
+      1,
+      3
+    ],
+    "Sterilized": [
+      1,
+      3
+    ],
+    "Health": [
+      1,
+      3
+    ],
+    "Quantity": [
+      1,
+      20
+    ],
+    "Fee": [
+      0,
+      3000
+    ],
+    "State": [
+      41324,
+      41415
+    ],
+    "VideoAmt": [
+      0,
+      8
+    ],
+    "PhotoAmt": [
+      0,
+      30
+    ]
+  },
+  "training_rows": 14993,
+  "target": "AdoptionSpeed == 4 (not adopted within 100 days)",
+  "created_at": "2026-12-16T11:38:28.241129+00:00",
+  "validation_protocol": "stratified random 80/20 holdout; random_state=42",
+  "validation": {
+    "roc_auc": 0.7612637574714926,
+    "average_precision": 0.5539952119403371,
+    "brier_score": 0.16625219487026813,
+    "top10_urgent_rate": 0.6521739130434783,
+    "base_rate": 0.28009336445481825,
+    "validation_rows": 2999
+  },
+  "all_candidate_metrics": {
+    "dummy_prior": {
+      "roc_auc": 0.5,
+      "average_precision": 0.28009336445481825,
+      "brier_score": 0.20164111302268437,
+      "top10_urgent_rate": 0.3210702341137124,
+      "base_rate": 0.28009336445481825,
+      "validation_rows": 2999
+    },
+    "logistic": {
+      "roc_auc": 0.732293114096032,
+      "average_precision": 0.502342528296499,
+      "brier_score": 0.1747332011737809,
+      "top10_urgent_rate": 0.5986622073578596,
+      "base_rate": 0.28009336445481825,
+      "validation_rows": 2999
+    },
+    "hist_gb": {
+      "roc_auc": 0.7612637574714926,
+      "average_precision": 0.5539952119403371,
+      "brier_score": 0.16625219487026813,
+      "top10_urgent_rate": 0.6521739130434783,
+      "base_rate": 0.28009336445481825,
+      "validation_rows": 2999
+    }
+  },
+  "dataset_file": "train.csv",
+  "data_source": "Legacy PetFinder Adoption Prediction Kaggle competition dataset (2019); historical external data, not the AI Fur Good starter dataset.",
+  "source_competition": "PetFinder Adoption Prediction (2019)",
+  "source_competition_url": "https://www.kaggle.com/competitions/petfinder-adoption-prediction",
+  "data_scope_note": "Validation is internal to this historical dataset. It is not external validation on current shelters, modern adoption inventory, Tunisian shelters, donor behaviour, or fundraising outcomes.",
+  "target_scope_note": "The model estimates the historical label AdoptionSpeed == 4 (project interpretation: not adopted within 100 days). It does not predict donations, medical urgency, or intervention effects.",
+  "environment": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scikit_learn": "1.8.0"
+  }
+}

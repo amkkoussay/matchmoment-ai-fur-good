@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.db
+.venv/
+.venv313/
+venv/
+real-data/*.csv
+.env
+outputs/
+notebooks/*.executed.ipynb
+*.log

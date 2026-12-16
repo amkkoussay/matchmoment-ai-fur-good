@@ -1,0 +1,11 @@
+.git
+.venv
+.venv313
+venv
+__pycache__
+*.py[cod]
+*.db
+.env
+real-data/*.csv
+research/official-test.csv
+research/official_test_predictions.csv

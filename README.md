@@ -1,0 +1,107 @@
+# MatchMoment v0.5
+
+**Every match should matter.** MatchMoment is a low-cost digital sponsorship prototype for animal rescue: it uses a historical adoption-risk model to prioritize animal visibility, a transparent rules engine to preview sponsor-pool allocation, and a community workflow that demonstrates capped sponsor matches.
+
+> **Honest demo boundary:** MatchMoment is a working prototype, not a live fundraising service. The six shelter profiles, all shelter-need figures, preloaded animal scores, sponsor pool, and engagement-to-money rules are illustrative. No shelter partnership is confirmed, no sponsor has committed funds, no payment is collected, and no money is transferred.
+
+## What works in this build
+
+1. **Fresh-input ML inference.** Upload a CSV with the 19 PetFinder tabular features. The bundled `HistGradientBoostingClassifier` scores each row and stores the output against one of the six fictional Malaysian demo profiles. The app returns a downloadable result CSV.
+2. **Transparent prioritization.** The allocator combines supply-runway urgency (40%), average adoption risk (35%), funding gap (15%), and campaign reach (10%). It shows allocations under each profile's cap and displays any unused pool. This is a product rule, not a learned donation model.
+3. **Community-engagement sandbox.** Visitors can save, share, or support an animal. The app deduplicates repeated actions, applies per-session and per-network limits, and calculates a simulated sponsor match within a fixed pool. No money moves.
+4. **Cost scenario calculator.** Hosting and inference assumptions are editable. Results are planning estimates only; no production hosting bill has been measured.
+5. **Public-demo protections.** Mutating management routes require a configured admin token and CSRF token; management actions are disabled when no admin token is configured. Uploads have size/row limits, unknown shelters are rejected, and demo animal IDs cannot be overwritten.
+
+## Model and evidence
+
+The bundled artifact is trained on the **2019 PetFinder Adoption Prediction** competition's historical tabular training data. It is external legacy data, **not** the starter dataset supplied by the new AI Fur Good hackathon. AI Fur Good's description allows external data, but the source competition's use terms still apply. The source CSV is not redistributed in this public project package.
+
+- Training rows: **14,993**.
+- Features: **19 numeric-coded tabular fields**.
+- Target: `AdoptionSpeed == 4`, treated by this project as not adopted within 100 days.
+- Model: `HistGradientBoostingClassifier`.
+- Stratified 80/20 held-out validation: **ROC-AUC 0.761**, **Average Precision 0.554**, **Brier score 0.166** on 2,999 historical holdout rows.
+- Highest-risk decile: **65.2%** of that decile had the positive label; the overall positive-class rate was **28.0%**.
+- The reproducible Notebook and `docs/model-validation-results.md` report pooled OOF checks: stratified 5-fold AUC **0.770**; `RescuerID` GroupKFold AUC **0.743**.
+
+These figures describe validation within the old dataset. They are **not** external validation on current shelters, modern inventory, Tunisia, donor behaviour, or fundraising outcomes. The model does not predict donations, medical urgency, or the causal effect of sponsor funding. The unlabeled legacy test file has no ground-truth labels, so no accuracy metric is claimed for it.
+
+## Intended funding model (hypothesis, not a live service)
+
+The first proposed payer is a pet-care brand or corporate social-responsibility sponsor purchasing a capped digital campaign. A shelter or rescue group would be the beneficiary; pet lovers would participate through meaningful campaign actions. In a production design, a sponsor would pre-fund a campaign pool, eligible actions would be validated under agreed rules, and a published allocation ledger would direct funds to a vetted recipient account with receipts and reconciliation.
+
+That payer, partner, and payment path have **not** been validated or integrated in this prototype. Current engagement events and matching values are simulated. Browser share completion does not prove that a post reached an audience; anonymous sessions do not prove a person's identity. The demo uses these limits explicitly rather than claiming verified impact.
+
+## Run locally
+
+Requires Python **3.13**. The pinned versions match the serialized model artifact.
+
+```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# macOS/Linux: source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python app.py
+```
+
+Open `http://127.0.0.1:5000`. A fresh SQLite database is created automatically. The database is deliberately not included in this package, so the six illustrative profiles are seeded on first launch.
+
+For Windows, run `setup.cmd` once and then `run.cmd`.
+
+## Score a fresh CSV
+
+Open **Adoption risk** and upload `static/raw_animal_template.csv`. The template contains synthetic examples, not real animal records. Required columns:
+
+```text
+animal_id,shelter_name,Type,Age,Breed1,Breed2,Gender,Color1,Color2,Color3,MaturitySize,FurLength,Vaccinated,Dewormed,Sterilized,Health,Quantity,Fee,State,VideoAmt,PhotoAmt
+```
+
+Optional: `name`, `species`. Feature values should use the numeric coding of the historical PetFinder tabular dataset. Blank values are permitted; non-numeric, infinite, or negative values are rejected. Each row must contain at least five usable features. Uploads are limited to 500 rows and 8 MB. `shelter_name` must match one of the fictional demo profiles; unknown shelter-needs data are not invented.
+
+The score is the estimated probability of the historical label `AdoptionSpeed == 4`. It is not a medical, welfare, donation, or present-day local adoption probability.
+
+## Public-demo safeguards and deployment notes
+
+- A signed, server-issued anonymous browser session is used for deduplication; only an HMAC-derived session identifier is stored with an event.
+- One action of the same type for the same animal and session is accepted per 24 hours; 30 accepted actions per session per 24 hours; 120 activity events per network per 24 hours by default.
+- Model uploads are limited to 8 per network per 24 hours by default. Allocation previews are limited to 60 per network per hour.
+- These are **abuse-friction controls**, not identity verification, CAPTCHA, or robust bot prevention. VPNs, multiple browsers, and coordinated actors can bypass them; shared networks may also be rate-limited together.
+- Management endpoints are disabled unless `MATCHMOMENT_ADMIN_TOKEN` is configured. When enabled, they require a Bearer token and CSRF token.
+- On HTTPS, set `MATCHMOMENT_COOKIE_SECURE=1` and a stable, high-entropy `MATCHMOMENT_SECRET_KEY`.
+- If the host is behind exactly one trusted reverse proxy that overwrites `X-Forwarded-For`, set `MATCHMOMENT_TRUST_PROXY=1`. Do not enable it behind an untrusted proxy.
+- Mount persistent storage for `MATCHMOMENT_DB`, and keep the single Gunicorn worker in the provided Procfile/Docker command. The bundled SQLite database is suited to a small demo, not high-concurrency production traffic.
+
+See `.env.example`, `docs/deployment.md`, and `Procfile` / `Dockerfile` for deployment configuration.
+
+## Tests
+
+Run:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The tests cover the bundled model contract, fresh CSV inference, allocation caps, CSRF, disabled admin routes, session-level deduplication, unknown-shelter rejection, malformed feature rejection, and security headers.
+
+## API
+
+| Method | Route | Purpose |
+|---|---|---|
+| GET | `/api/demo/session` | Start anonymous session and issue CSRF token |
+| GET | `/api/dashboard` | Illustrative shelters, animals, and workspace totals |
+| GET | `/api/community/dashboard` | Simulated engagement and sponsor-match totals |
+| GET | `/api/model/status` | Model metadata and stored historical validation metrics |
+| POST | `/api/animals/score` | Score a new raw CSV (CSRF required) |
+| POST | `/api/engagements` | Record a deduplicated demo action (CSRF required) |
+| POST | `/api/allocate` | Generate a capped allocation preview (CSRF required) |
+| POST | `/api/sponsor/settings` | Admin-only scenario settings (CSRF + Bearer token) |
+| POST | `/api/animals/import` | Admin-only precomputed scores import (CSRF + Bearer token) |
+| POST | `/api/shelters/<id>` | Admin-only shelter input update (CSRF + Bearer token) |
+| POST | `/api/reset-demo` | Admin-only reset (CSRF + Bearer token) |
+
+## Competition deliverables still requiring account-side work
+
+This package includes a reproducible Notebook, a Writeup draft, and a 2:40 video storyboard. This GitHub repository is the public source release of MatchMoment v0.5; the Kaggle Notebook and live web demo are published separately, and product screenshots plus the final video must still be captured from the deployed product. See `docs/competition-readiness.md` and `submission/WRITEUP_DRAFT.md` before final submission.
+
+> **Binary files not included in this repository:** the trained model artifact `models/adoption_model.joblib` (311 KB) and the AI-generated cover artwork `media/matchmoment-cover.png` (2.3 MB) are binary files and are not part of this source snapshot. To run the app with model scoring, regenerate the artifact with `python train_real.py` (requires the historical PetFinder tabular training CSV, which is not redistributed here — see `real-data/README.md`) or run `notebooks/AI_Fur_Good_reproducible_model.ipynb`. `SHA256SUMS.txt` records the checksums of the original v0.5 package files, including these two binaries.

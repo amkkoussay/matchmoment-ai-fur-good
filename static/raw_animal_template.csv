@@ -1,0 +1,4 @@
+animal_id,shelter_name,name,species,Type,Age,Breed1,Breed2,Gender,Color1,Color2,Color3,MaturitySize,FurLength,Vaccinated,Dewormed,Sterilized,Health,Quantity,Fee,State,VideoAmt,PhotoAmt
+MM-TEST-001,Paws Haven,Sample Dog,Dog,1,18,307,0,1,1,0,0,2,1,2,2,2,1,1,0,41326,0,3
+MM-TEST-002,Paws Haven,Sample Cat,Cat,2,6,265,307,2,1,2,0,1,1,1,1,1,1,1,0,41326,0,5
+MM-TEST-003,Second Chance Rescue,Sample Puppy,Dog,1,2,307,0,1,2,1,0,2,1,1,1,1,1,1,0,41326,0,4
