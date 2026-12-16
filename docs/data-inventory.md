@@ -4,7 +4,7 @@ Last reviewed: 16 December 2026.
 
 ## Model training source
 
-The bundled model was trained from the historical **PetFinder Adoption Prediction** Kaggle competition dataset (2019), specifically its labeled tabular `train.csv` file. This is an external legacy dataset, not the starter dataset for the 2026–2027 AI Fur Good hackathon.
+The model artifact used by the hosted demo was trained from the historical **PetFinder Adoption Prediction** Kaggle competition dataset (2019), specifically its labeled tabular `train.csv` file. This is an external legacy dataset, not the starter dataset for the 2026–2027 AI Fur Good hackathon. The model binary is omitted from this GitHub source snapshot; see the README for local setup.
 
 The historical source CSV has 14,993 labeled rows and 19 numeric-coded tabular features. The target used by MatchMoment is `AdoptionSpeed == 4`, interpreted by the project as not adopted within 100 days. The model does not use images, free-text descriptions, `PetID`, or `RescuerID` as model features. `RescuerID` is used only to define the grouped validation split; it is not a model feature.
 
