@@ -3,152 +3,327 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1424">
-  <title>MatchMoment — Funding with purpose</title>
+  <meta name="theme-color" content="#101d33">
+  <title>MatchMoment — The Waiting Ledger</title>
+  <meta name="description" content="A transparent sandbox that ranks adoption risk with a historical model and previews capped sponsor allocation. Public demo, no payments.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400;1,9..144,900&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-<div class="app-shell">
-  <aside class="sidebar">
-    <a class="brand" href="#overview" aria-label="MatchMoment home">
-      <span class="brand-mark">✦</span><span>match<span class="brand-light">moment</span></span>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="wordmark" href="#" data-open="overview" aria-label="MatchMoment home">
+      <span class="wordmark-star">✦</span> Match<em>Moment</em>
     </a>
-    <div class="workspace-label">WORKSPACE</div>
-    <nav class="nav">
-      <button class="nav-item active" data-view="overview"><span class="nav-icon">⌂</span> Overview</button>
-      <button class="nav-item" data-view="shelters"><span class="nav-icon">♧</span> Shelters & needs</button>
-      <button class="nav-item" data-view="animals"><span class="nav-icon">♡</span> Adoption risk</button>
-      <button class="nav-item" data-view="community"><span class="nav-icon">✦</span> Engagement & funding</button>
-      <button class="nav-item" data-view="costs"><span class="nav-icon">⌁</span> Cost estimate</button>
-      <button class="nav-item" data-view="allocation"><span class="nav-icon">↗</span> Allocation plan</button>
-    </nav>
-    <div class="sidebar-bottom">
-      <div class="side-note"><span class="pulse-dot"></span><div><b>Public demo workspace</b><small>Illustrative data · sandbox actions</small></div></div>
-      
-      <div class="profile"><div class="avatar">MM</div><div><b>MatchMoment</b><small>Project workspace</small></div><span class="more">•••</span></div>
+    <div class="masthead-meta">
+      <span class="meta-line">THE WAITING LEDGER</span>
+      <span class="meta-sep">·</span>
+      <span class="meta-line">EST. FOR THE ONES STILL WAITING</span>
     </div>
-  </aside>
+    <div class="masthead-badge"><i></i> PUBLIC DEMO · NO PAYMENTS</div>
+  </div>
+  <nav class="chapters" aria-label="Sections">
+    <button class="nav-item active" data-view="overview"><span class="ch-num">01</span> Overview</button>
+    <button class="nav-item" data-view="shelters"><span class="ch-num">02</span> Shelters &amp; needs</button>
+    <button class="nav-item" data-view="animals"><span class="ch-num">03</span> Adoption risk</button>
+    <button class="nav-item" data-view="community"><span class="ch-num">04</span> Engagement &amp; funding</button>
+    <button class="nav-item" data-view="costs"><span class="ch-num">05</span> Cost estimate</button>
+    <button class="nav-item" data-view="allocation"><span class="ch-num">06</span> Allocation plan</button>
+    <span class="chapters-crumb">Now reading — <b id="crumbTitle">Overview</b></span>
+  </nav>
+</header>
 
-  <main class="main">
-    <header class="topbar">
-      <div class="crumb"><span>Workspace</span><span class="crumb-slash">/</span><b id="crumbTitle">Overview</b></div>
-      <div class="top-actions"><span class="live-label"><i></i> PUBLIC DEMO · NO PAYMENTS</span><span class="icon-button" aria-hidden="true">♧</span><div class="top-avatar">K</div></div>
-    </header>
-
-    <section class="view active" id="view-overview">
-      <div class="welcome-row">
-        <div><div class="eyebrow">FUNDING, DIRECTED BY NEED</div><h1>Every match should <em>matter.</em></h1><p class="lead">Use a historical adoption-risk signal to help prioritize visibility, then preview a capped sponsor-allocation workflow.</p></div>
-        <button class="primary-button" id="runTop"><span>✦</span> Build allocation plan <b>→</b></button>
-      </div>
-
-      <div class="stats-grid">
-        <article class="stat-card"><div class="stat-top"><span>Animals tracked</span><span class="stat-icon mint">♡</span></div><div class="stat-value" id="animalCount">—</div><div class="stat-foot"><span class="tiny-dot green"></span> Adoption risk records loaded</div></article>
-        <article class="stat-card"><div class="stat-top"><span>High-risk animals</span><span class="stat-icon amber">⌁</span></div><div class="stat-value" id="urgentCount">—</div><div class="stat-foot">UI band: risk score ≥ 65%</div></article>
-        <article class="stat-card"><div class="stat-top"><span>Shelters in view</span><span class="stat-icon blue">♧</span></div><div class="stat-value" id="shelterCount">—</div><div class="stat-foot" id="criticalShelters">—</div></article>
-        <article class="stat-card evidence-card"><div class="stat-top"><span>Your model evidence</span><span class="evidence-tag" id="evidenceTag">MODEL CHECK</span></div><div class="stat-value"><span id="evidenceAuc">—</span> <small>AUC</small></div><div class="stat-foot" id="evidenceFoot">Loading installed model evidence…</div></article>
-      </div>
-
-      <div class="content-grid">
-        <section class="panel allocation-panel">
-          <div class="panel-heading"><div><div class="eyebrow">SPONSOR MATCHING</div><h2>Build a funding plan</h2><p>Preview a capped allocation rule across illustrative shelter needs. No money is reserved or transferred.</p></div><span class="panel-mark">✦</span></div>
-          <div class="budget-row"><label for="budgetInput">Available sponsor pool</label><div class="budget-input-wrap"><span>$</span><input id="budgetInput" type="number" min="1" max="1000000000" step="100" value="12000"><span class="input-suffix">USD</span></div><button class="primary-button" id="runPlan">Run allocation <b>→</b></button></div>
-          <div class="allocation-hint"><span class="hint-icon">ⓘ</span><span>Priority blends supply urgency, adoption risk, funding gap and campaign reach. No donation-propensity model is assumed.</span></div>
-          <div id="allocationResult" class="empty-plan"><div class="empty-illustration">✦</div><b>Your allocation plan will appear here</b><span>Run the planner to distribute the sponsor pool across eligible shelters.</span></div>
-        </section>
-
-        <section class="panel priority-panel">
-          <div class="panel-heading compact"><div><div class="eyebrow">NEEDS SNAPSHOT</div><h2>Who needs help first?</h2></div><button class="text-button" data-open="shelters">View all ↗</button></div>
-          <div id="priorityList" class="priority-list"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
-        </section>
-      </div>
-
-      <section class="panel model-panel">
-        <div class="model-copy"><div class="eyebrow">THE INTELLIGENCE LAYER</div><h2>From adoption risk to meaningful action.</h2><p>The historical adoption-risk model estimates which records resemble listings that were not adopted within 100 days in the legacy dataset. It is one prioritization signal, not a current Tunisian shelter forecast. Synthetic shelter-need inputs are shown only to demonstrate the allocation workflow.</p><button class="text-button" data-open="animals">Explore adoption-risk records ↗</button></div>
-        <div class="model-metrics"><div><span class="mini-label">HELD-OUT AUC</span><b id="heroAuc">—</b><small id="heroAucNote">Historical holdout only</small></div><div><span class="mini-label">DATASET</span><b id="heroRows">—</b><small>Adoption records</small></div><div><span class="mini-label">TOP 10% URGENT RATE</span><b id="heroTop10">—</b><small>Urgent share within the highest-risk decile</small></div></div>
-      </section>
-      <div class="disclaimer"><span>✳</span> The bundled classifier uses historical data from the earlier PetFinder Adoption Prediction competition, not the AI Fur Good starter data. Its held-out metrics are internal to that historical dataset and are not validation on current shelters. Shelter profiles and preloaded animal scores are fictional demo data, not partner records. Uploaded CSV rows are stored in this shared demo workspace and visible to other visitors, so use synthetic, non-sensitive examples only. Only those uploaded rows receive fresh model predictions.</div>
-    </section>
-
-    <section class="view" id="view-shelters">
-      <div class="page-heading"><div><div class="eyebrow">THE PEOPLE ON THE GROUND</div><h1>Shelters & needs</h1><p>These are fictional Malaysian test profiles and invented operating figures. They are not verified shelters, partner records, or current needs.</p></div><div class="heading-pill"><span class="pulse-dot"></span> ILLUSTRATIVE DEMO DATA</div></div>
-      <div id="shelterCards" class="shelter-grid"></div>
-    </section>
-
-    <section class="view" id="view-animals">
-      <div class="page-heading"><div><div class="eyebrow">MODEL OUTPUTS</div><h1>Adoption risk</h1><p>Score a fresh CSV with the bundled 19-feature historical adoption-risk model.</p></div><div class="heading-pill"><span class="model-dot"></span> <span id="modelPill">MODEL NOT CONNECTED</span></div></div>
-      <section class="panel model-connection-panel">
-        <div><div class="eyebrow">BUNDLED MODEL CONNECTION</div><h2 id="modelConnectionTitle">Checking installed adoption model…</h2><p id="modelConnectionText">The app checks models/adoption_model.joblib and displays its saved validation metrics.</p></div>
-        <div class="connection-meta" id="modelConnectionMeta">Expected artifact: models/adoption_model.joblib</div>
-      </section>
-      <div class="import-layout single-import">
-        <section class="panel import-panel"><div class="eyebrow">FRESH-INPUT MODEL INFERENCE</div><h2>Score raw animal listings</h2><p>Upload a fresh CSV with the historical PetFinder tabular feature format. MatchMoment scores it with the bundled classifier and adds the results to the shared demo workspace. Uploaded rows are visible to other demo visitors; use synthetic, non-sensitive data only.</p>
-          <div class="dropzone" id="rawDropzone"><div class="upload-icon">✦</div><b>Choose raw animal CSV</b><span>or drop it here · max 500 rows / 8 MB</span><input type="file" id="rawCsvInput" accept=".csv,text/csv"></div>
-          <div class="csv-format"><b>Required metadata + model features</b><code>animal_id, shelter_name, Type, Age, Breed1, Breed2, Gender, Color1, Color2, Color3, MaturitySize, FurLength, Vaccinated, Dewormed, Sterilized, Health, Quantity, Fee, State, VideoAmt, PhotoAmt</code><small>Optional: name, species. Shelter names must match an illustrative Malaysian demo profile. The supplied sample rows are synthetic, not real animals.</small><a href="/static/raw_animal_template.csv" download>Download raw input template ↓</a><button type="button" class="text-button" id="downloadScoredCsv" hidden>Download scored output ↓</button></div>
-          <div id="rawImportMessage" class="import-message" aria-live="polite"></div>
-        </section>
-      </div>
-      <section class="panel risk-guide"><div class="eyebrow">HOW TO READ THE SCORE</div><h2>One score, one clear meaning.</h2><div class="risk-scale"><div class="risk-band low"><span></span><b>Low</b><small>Below 40%</small></div><div class="risk-band medium"><span></span><b>Watch</b><small>40–64%</small></div><div class="risk-band high"><span></span><b>High</b><small>65% and above</small></div></div><p>Risk represents the model's estimated probability that an animal is <b>not adopted within 100 days</b> under a historical dataset target. It is not a measure of health, medical severity, or current local adoption likelihood.</p><div class="note-box">Model output ranks adoption risk. It does not predict donations or prove that funding causes an adoption.</div></section>
-      <section class="panel table-panel"><div class="panel-heading compact"><div><div class="eyebrow">ANIMAL-LEVEL SIGNALS</div><h2>Tracked animals</h2></div><span class="count-pill" id="animalTableCount">0 records</span></div><div class="table-scroll"><table><thead><tr><th>ANIMAL</th><th>SHELTER</th><th>SPECIES</th><th>100-DAY RISK</th><th>SOURCE</th></tr></thead><tbody id="animalTable"></tbody></table></div></section>
-    </section>
-
-    <section class="view" id="view-community">
-      <div class="page-heading"><div><div class="eyebrow">COMMUNITY ENGAGEMENT</div><h1>Every action can add support.</h1><p>Invite people to save, share, or support an animal. Accepted actions create a capped sponsor-match simulation.</p></div><div class="heading-pill"><span class="model-dot"></span> SIMULATION · NO PAYMENTS</div></div>
-      <div class="simulation-banner"><b>Sandbox funding only</b><span>The campaign pool, action points and sponsor matches are illustrative rules. No sponsor has committed funds; no donation is collected and no money moves. Shelter and animal records are fictional demo data.</span></div>
-      <div class="stats-grid community-stats">
-        <article class="stat-card"><div class="stat-top"><span>Campaign pool</span><span class="stat-icon mint">$</span></div><div class="stat-value" id="campaignBudget">—</div><div class="stat-foot">Illustrative sponsor limit</div></article>
-        <article class="stat-card"><div class="stat-top"><span>Matched in demo</span><span class="stat-icon amber">✦</span></div><div class="stat-value" id="matchedTotal">—</div><div class="stat-foot">Simulated, not collected</div></article>
-        <article class="stat-card"><div class="stat-top"><span>Pool remaining</span><span class="stat-icon blue">↗</span></div><div class="stat-value" id="remainingPool">—</div><div class="stat-foot">Budget cap still available</div></article>
-        <article class="stat-card"><div class="stat-top"><span>Accepted actions</span><span class="stat-icon mint">♡</span></div><div class="stat-value" id="engagementCount">—</div><div class="stat-foot" id="participantCount">Anonymous browser sessions</div></article>
-      </div>
-      <div class="content-grid community-grid">
-        <section class="panel sponsor-settings-panel">
-          <div class="panel-heading"><div><div class="eyebrow">SPONSOR MATCH RULES</div><h2>Fixed public-demo scenario</h2><p>Read-only settings make the judging experience consistent. The pool and rate are illustrative, not a sponsor commitment.</p></div><span class="panel-mark">✦</span></div>
-          <div class="sponsor-form sponsor-readouts">
-            <div class="sponsor-readout"><span>Illustrative campaign pool (USD)</span><strong id="campaignBudgetInput">—</strong></div>
-            <div class="sponsor-readout"><span>Simulated value per point</span><strong id="dollarsPerPointInput">—</strong></div>
-          </div>
-          <div class="allocation-hint"><span class="hint-icon">ⓘ</span><span>Once this demo pool is used, new accepted actions still count but receive a $0 simulated match.</span></div>
-        </section>
-        <section class="panel community-shelters-panel"><div class="panel-heading compact"><div><div class="eyebrow">MATCHES BY SHELTER</div><h2>Where support is directed</h2></div></div><div id="communityShelters" class="community-shelters"></div></section>
-      </div>
-      <section class="panel campaign-panel"><div class="panel-heading compact"><div><div class="eyebrow">ADOPTION RISK × COMMUNITY ACTION</div><h2>Choose an animal to support</h2><p>Higher-risk listings appear first. Risk is a prioritization signal, not a measure of health.</p></div><button class="text-button" data-open="animals">View scored records ↗</button></div><div id="campaignAnimals" class="campaign-animals"></div></section>
-      <section class="panel integrity-panel"><div class="eyebrow">ABUSE-FRICTION CONTROLS · NOT IDENTITY VERIFICATION</div><h2>What the public demo checks</h2><div class="integrity-grid"><div><b>Session identity</b><span>A server-issued anonymous session is signed by the app; only an HMAC-derived identifier is stored with the event.</span></div><div><b>Duplicate and rate checks</b><span>One action of the same type per animal and session per 24 hours; 30 actions per session and 120 per network per day by default (configurable on deployment).</span></div><div><b>Honest boundary</b><span>Network limits deter simple automation but can affect shared networks and cannot stop determined bots, multiple browsers, or VPN rotation. A share action proves only that the share/clipboard flow completed, not that a post reached an audience.</span></div></div></section>
-    </section>
-
-    <section class="view" id="view-costs">
-      <div class="page-heading"><div><div class="eyebrow">LOW-COST DEPLOYMENT</div><h1>Cost per 1,000 users</h1><p>Adjust the assumptions to estimate hosting and model-inference cost beside a simulated sponsor-match scenario.</p></div><div class="heading-pill">EDITABLE SCENARIO</div></div>
-      <div class="simulation-banner"><b>Planning scenario, not a measured bill</b><span>No production host is deployed and no sponsor revenue is verified. Inference has no separate API fee in this classical model; its CPU cost is part of hosting.</span></div>
-      <div class="cost-layout">
-        <section class="panel cost-input-panel"><div class="eyebrow">YOUR ASSUMPTIONS</div><h2>Set a monthly scenario</h2>
-          <div class="cost-inputs">
-            <label>Hosting per month (USD)<input type="number" id="costHosting" min="0" step="0.01" value="20"></label>
-            <label>Monthly active users<input type="number" id="costMonthlyUsers" min="1" step="1" value="1000"></label>
-            <label>Model inferences per 1,000 users<input type="number" id="costInferenceRuns" min="0" step="1" value="1000"></label>
-            <label>Inference fee per 1,000 calls (USD)<input type="number" id="costInferenceFee" min="0" step="0.01" value="0"></label>
-            <label>Engaged users (%)<input type="number" id="costEngagementRate" min="0" max="100" step="0.1" value="5"></label>
-            <label>Actions per engaged user<input type="number" id="costActions" min="0" step="0.1" value="2"></label>
-            <label>Average points per action<input type="number" id="costPoints" min="0" step="0.1" value="3"></label>
-          </div>
-        </section>
-        <section class="panel cost-results-panel"><div class="eyebrow">PER 1,000 MONTHLY USERS</div><h2>Estimated operating picture</h2>
-          <div class="cost-result-list"><div><span>Hosting allocation</span><b id="costHostingResult">—</b></div><div><span>Inference estimate</span><b id="costInferenceResult">—</b></div><div class="cost-total"><span>Total operating cost</span><b id="costTotalResult">—</b></div><div><span>Simulated sponsor match</span><b id="costFundingResult">—</b></div><div class="cost-total"><span>Scenario difference</span><b id="costDifferenceResult">—</b></div></div>
-          <div class="allocation-hint"><span class="hint-icon">ⓘ</span><span id="costFormula">Estimates update from the assumptions on this page and the current sponsor match rate.</span></div>
-        </section>
-      </div>
-      <section class="panel formula-panel"><div class="eyebrow">TRANSPARENT MATH</div><h2>How the estimate is calculated</h2><div class="formula-grid"><div><b>1</b><strong>Hosting / users</strong><span>Monthly hosting cost ÷ monthly active users × 1,000.</span></div><div><b>2</b><strong>Inference fees</strong><span>Model calls per 1,000 users ÷ 1,000 × fee per 1,000 calls.</span></div><div><b>3</b><strong>Match scenario</strong><span>Engaged users × actions × points × current simulated match rate.</span></div><div><b>4</b><strong>Difference</strong><span>Scenario match estimate minus operating cost; not verified revenue or a real fundraising result.</span></div></div></section>
-    </section>
-
-    <section class="view" id="view-allocation">
-      <div class="page-heading"><div><div class="eyebrow">TRANSPARENT DISTRIBUTION</div><h1>Allocation plan</h1><p>Every unit in the hypothetical sponsor pool is assigned against a priority score and a shelter-level funding cap.</p></div><div class="heading-pill">Illustrative sponsor pool</div></div>
-      <section class="panel allocation-history-panel"><div class="panel-heading compact"><div><div class="eyebrow">CURRENT PREVIEW</div><h2>Funding distribution</h2></div><button class="text-button" data-open="overview">Back to overview ↗</button></div><div id="fullAllocation" class="empty-plan"><b>No plan generated yet</b><span>Build a plan from the overview.</span></div></section>
-      <section class="panel formula-panel"><div class="eyebrow">PRIORITY FORMULA</div><h2>How the ranking works</h2><div class="formula-grid"><div><b>40%</b><strong>Supply urgency</strong><span>Food runway (60%) + medical runway (40%), scaled against 21 days.</span></div><div><b>35%</b><strong>Adoption risk</strong><span>Average imported or demo 100-day non-adoption risk.</span></div><div><b>15%</b><strong>Funding gap</strong><span>Unmet funding relative to the shelter's match cap.</span></div><div><b>10%</b><strong>Campaign reach</strong><span>Reach normalized against the workspace reference value.</span></div></div><p class="formula-note">This is a transparent MVP decision rule, not a learned donation model. Allocations are capped at the lower of each shelter's funding gap and match cap. Any unused pool is shown explicitly.</p></section>
-    </section>
-    <footer class="footer"><span>✦ MATCHMOMENT</span><span>Historical risk signal · transparent funding sandbox.</span><span>Public demo · v0.5</span></footer>
-  </main>
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>✦ PUBLIC DEMO — NO PAYMENTS</span><span>✦ HISTORICAL ADOPTION-RISK MODEL</span><span>✦ SPONSOR MATCHING IS A SIMULATION</span><span>✦ SHELTER PROFILES ARE ILLUSTRATIVE</span><span>✦ EVERY CAP IS SHOWN, EVERY RULE IS PRINTED</span>
+    <span>✦ PUBLIC DEMO — NO PAYMENTS</span><span>✦ HISTORICAL ADOPTION-RISK MODEL</span><span>✦ SPONSOR MATCHING IS A SIMULATION</span><span>✦ SHELTER PROFILES ARE ILLUSTRATIVE</span><span>✦ EVERY CAP IS SHOWN, EVERY RULE IS PRINTED</span>
+  </div>
 </div>
+
+<main class="main">
+
+  <!-- ══════════ 01 · OVERVIEW ══════════ -->
+  <section class="view active" id="view-overview">
+    <div class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">FUNDING, DIRECTED BY NEED — NOT BY NOISE</div>
+        <h1>The ones who<br>wait <em>longest</em><br>get seen first.</h1>
+        <p class="lead">MatchMoment reads a historical adoption-risk signal, surfaces the animals most likely to be overlooked, and previews how a capped sponsor pool would be shared — rule by rule, in the open.</p>
+        <div class="hero-actions">
+          <button class="primary-button" id="runTop">Build allocation plan <b>→</b></button>
+          <button class="ghost-button" data-open="animals">Score animals with the model</button>
+        </div>
+      </div>
+      <aside class="hero-ledger" aria-label="Ledger summary">
+        <div class="ledger-head"><span>LEDGER OF THE WAITING</span><span class="ledger-no">№ 001</span></div>
+        <div class="ledger-row"><span>Animals tracked</span><b id="animalCount">—</b></div>
+        <div class="ledger-row urgent"><span>High-risk, waiting longest</span><b id="urgentCount">—</b></div>
+        <div class="ledger-row"><span>Shelters in view</span><b id="shelterCount">—</b></div>
+        <div class="ledger-note" id="criticalShelters">—</div>
+        <div class="ledger-stamp">UI BAND: RISK ≥ 65%</div>
+      </aside>
+    </div>
+
+    <section class="evidence-strip">
+      <div class="evidence-main">
+        <span class="mini-label">MODEL EVIDENCE <span class="evidence-tag" id="evidenceTag">MODEL CHECK</span></span>
+        <div class="evidence-auc"><span id="evidenceAuc">—</span><small>AUC, held out</small></div>
+      </div>
+      <p class="evidence-foot" id="evidenceFoot">Loading installed model evidence…</p>
+    </section>
+
+    <div class="content-grid">
+      <section class="panel allocation-panel">
+        <div class="panel-heading">
+          <div><div class="eyebrow">§1 — SPONSOR MATCHING</div><h2>Build a funding plan</h2>
+          <p>Preview a capped allocation rule across illustrative shelter needs. No money is reserved or transferred.</p></div>
+          <span class="panel-mark">✦</span>
+        </div>
+        <div class="budget-row">
+          <label for="budgetInput">Available sponsor pool</label>
+          <div class="budget-input-wrap"><span>$</span><input id="budgetInput" type="number" min="1" max="1000000000" step="100" value="12000"><span class="input-suffix">USD</span></div>
+          <button class="primary-button" id="runPlan">Run allocation <b>→</b></button>
+        </div>
+        <div class="allocation-hint"><span class="hint-icon">§</span><span>Priority blends supply urgency, adoption risk, funding gap and campaign reach. No donation-propensity model is assumed.</span></div>
+        <div id="allocationResult" class="empty-plan">
+          <div class="empty-illustration">✦</div>
+          <b>Your allocation plan will be entered here</b>
+          <span>Run the planner to distribute the sponsor pool across eligible shelters.</span>
+        </div>
+      </section>
+
+      <section class="panel priority-panel">
+        <div class="panel-heading compact">
+          <div><div class="eyebrow">§2 — NEEDS SNAPSHOT</div><h2>Who needs help first?</h2></div>
+          <button class="text-button" data-open="shelters">View all ↗</button>
+        </div>
+        <div id="priorityList" class="priority-list"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+      </section>
+    </div>
+
+    <section class="model-panel">
+      <div class="model-copy">
+        <div class="eyebrow">THE INTELLIGENCE LAYER</div>
+        <h2>From adoption risk<br>to <em>meaningful</em> action.</h2>
+        <p>The historical adoption-risk model estimates which records resemble listings that were not adopted within 100 days in the legacy dataset. It is one prioritization signal, not a current Tunisian shelter forecast. Synthetic shelter-need inputs are shown only to demonstrate the allocation workflow.</p>
+        <button class="text-button light" data-open="animals">Explore adoption-risk records ↗</button>
+      </div>
+      <div class="model-metrics">
+        <div><span class="mini-label">HELD-OUT AUC</span><b id="heroAuc">—</b><small id="heroAucNote">Historical holdout only</small></div>
+        <div><span class="mini-label">DATASET</span><b id="heroRows">—</b><small>Adoption records</small></div>
+        <div><span class="mini-label">TOP 10% URGENT RATE</span><b id="heroTop10">—</b><small>Urgent share within the highest-risk decile</small></div>
+      </div>
+    </section>
+
+    <div class="disclaimer"><span>✳</span><p>The bundled classifier uses historical data from the earlier PetFinder Adoption Prediction competition, not the AI Fur Good starter data. Its held-out metrics are internal to that historical dataset and are not validation on current shelters. Shelter profiles and preloaded animal scores are fictional demo data, not partner records. Uploaded CSV rows are stored in this shared demo workspace and visible to other visitors, so use synthetic, non-sensitive examples only. Only those uploaded rows receive fresh model predictions.</p></div>
+  </section>
+
+  <!-- ══════════ 02 · SHELTERS ══════════ -->
+  <section class="view" id="view-shelters">
+    <div class="page-heading">
+      <div><div class="eyebrow">02 — THE PEOPLE ON THE GROUND</div><h1>Shelters &amp; needs</h1>
+      <p>These are fictional Malaysian test profiles and invented operating figures. They are not verified shelters, partner records, or current needs.</p></div>
+      <div class="heading-pill"><span class="pulse-dot"></span> ILLUSTRATIVE DEMO DATA</div>
+    </div>
+    <div id="shelterCards" class="shelter-grid"></div>
+  </section>
+
+  <!-- ══════════ 03 · ANIMALS ══════════ -->
+  <section class="view" id="view-animals">
+    <div class="page-heading">
+      <div><div class="eyebrow">03 — MODEL OUTPUTS</div><h1>Adoption risk</h1>
+      <p>Score a fresh CSV with the bundled 19-feature historical adoption-risk model.</p></div>
+      <div class="heading-pill"><span class="model-dot"></span> <span id="modelPill">CHECKING MODEL…</span></div>
+    </div>
+
+    <section class="panel model-connection-panel">
+      <div><div class="eyebrow">BUNDLED MODEL CONNECTION</div>
+        <h2 id="modelConnectionTitle">Checking installed adoption model…</h2>
+        <p id="modelConnectionText">The app checks models/adoption_model.joblib and displays its saved validation metrics.</p></div>
+      <div class="connection-meta" id="modelConnectionMeta">Expected artifact: models/adoption_model.joblib</div>
+    </section>
+
+    <div class="import-layout single-import">
+      <section class="panel import-panel">
+        <div class="eyebrow">FRESH-INPUT MODEL INFERENCE</div>
+        <h2>Score raw animal listings</h2>
+        <p>Upload a fresh CSV with the historical PetFinder tabular feature format. MatchMoment scores it with the bundled classifier and adds the results to the shared demo workspace. Uploaded rows are visible to other demo visitors; use synthetic, non-sensitive data only.</p>
+        <div class="dropzone" id="rawDropzone">
+          <div class="upload-icon">↓</div><b>Choose raw animal CSV</b>
+          <span>or drop it here · max 500 rows / 8 MB</span>
+          <input type="file" id="rawCsvInput" accept=".csv,text/csv">
+        </div>
+        <div class="csv-format">
+          <b>Required metadata + model features</b>
+          <code>animal_id, shelter_name, Type, Age, Breed1, Breed2, Gender, Color1, Color2, Color3, MaturitySize, FurLength, Vaccinated, Dewormed, Sterilized, Health, Quantity, Fee, State, VideoAmt, PhotoAmt</code>
+          <small>Optional: name, species. Shelter names must match an illustrative Malaysian demo profile. The supplied sample rows are synthetic, not real animals.</small>
+          <a href="/static/raw_animal_template.csv" download>Download raw input template ↓</a>
+          <button type="button" class="text-button" id="downloadScoredCsv" hidden>Download scored output ↓</button>
+        </div>
+        <div id="rawImportMessage" class="import-message" aria-live="polite"></div>
+      </section>
+    </div>
+
+    <section class="panel risk-guide">
+      <div class="eyebrow">HOW TO READ THE SCORE</div>
+      <h2>One score, one clear meaning.</h2>
+      <div class="risk-scale">
+        <div class="risk-band low"><span></span><b>Low</b><small>Below 40%</small></div>
+        <div class="risk-band medium"><span></span><b>Watch</b><small>40–64%</small></div>
+        <div class="risk-band high"><span></span><b>High</b><small>65% and above</small></div>
+      </div>
+      <p>Risk represents the model's estimated probability that an animal is <b>not adopted within 100 days</b> under a historical dataset target. It is not a measure of health, medical severity, or current local adoption likelihood.</p>
+      <div class="note-box">Model output ranks adoption risk. It does not predict donations or prove that funding causes an adoption.</div>
+    </section>
+
+    <section class="panel table-panel">
+      <div class="panel-heading compact">
+        <div><div class="eyebrow">ANIMAL-LEVEL SIGNALS</div><h2>Tracked animals</h2></div>
+        <span class="count-pill" id="animalTableCount">0 records</span>
+      </div>
+      <div class="table-scroll"><table>
+        <thead><tr><th>ANIMAL</th><th>SHELTER</th><th>SPECIES</th><th>100-DAY RISK</th><th>SOURCE</th></tr></thead>
+        <tbody id="animalTable"></tbody>
+      </table></div>
+    </section>
+  </section>
+
+  <!-- ══════════ 04 · COMMUNITY ══════════ -->
+  <section class="view" id="view-community">
+    <div class="page-heading">
+      <div><div class="eyebrow">04 — COMMUNITY ENGAGEMENT</div><h1>Every action can add support.</h1>
+      <p>Invite people to save, share, or support an animal. Accepted actions create a capped sponsor-match simulation.</p></div>
+      <div class="heading-pill"><span class="model-dot"></span> SIMULATION · NO PAYMENTS</div>
+    </div>
+    <div class="simulation-banner"><b>Sandbox funding only</b><span>The campaign pool, action points and sponsor matches are illustrative rules. No sponsor has committed funds; no donation is collected and no money moves. Shelter and animal records are fictional demo data.</span></div>
+
+    <div class="ledger-strip">
+      <div class="ledger-cell"><span>Campaign pool</span><b id="campaignBudget">—</b><small>Illustrative sponsor limit</small></div>
+      <div class="ledger-cell"><span>Matched in demo</span><b id="matchedTotal">—</b><small>Simulated, not collected</small></div>
+      <div class="ledger-cell"><span>Pool remaining</span><b id="remainingPool">—</b><small>Budget cap still available</small></div>
+      <div class="ledger-cell"><span>Accepted actions</span><b id="engagementCount">—</b><small id="participantCount">Anonymous browser sessions</small></div>
+    </div>
+
+    <div class="content-grid community-grid">
+      <section class="panel sponsor-settings-panel">
+        <div class="panel-heading">
+          <div><div class="eyebrow">SPONSOR MATCH RULES</div><h2>Fixed public-demo scenario</h2>
+          <p>Read-only settings make the judging experience consistent. The pool and rate are illustrative, not a sponsor commitment.</p></div>
+          <span class="panel-mark">✦</span>
+        </div>
+        <div class="sponsor-form sponsor-readouts">
+          <div class="sponsor-readout"><span>Illustrative campaign pool (USD)</span><strong id="campaignBudgetInput">—</strong></div>
+          <div class="sponsor-readout"><span>Simulated value per point</span><strong id="dollarsPerPointInput">—</strong></div>
+        </div>
+        <div class="allocation-hint"><span class="hint-icon">§</span><span>Once this demo pool is used, new accepted actions still count but receive a $0 simulated match.</span></div>
+      </section>
+      <section class="panel community-shelters-panel">
+        <div class="panel-heading compact"><div><div class="eyebrow">MATCHES BY SHELTER</div><h2>Where support is directed</h2></div></div>
+        <div id="communityShelters" class="community-shelters"></div>
+      </section>
+    </div>
+
+    <section class="panel campaign-panel">
+      <div class="panel-heading compact">
+        <div><div class="eyebrow">ADOPTION RISK × COMMUNITY ACTION</div><h2>Choose an animal to support</h2>
+        <p>Higher-risk listings appear first. Risk is a prioritization signal, not a measure of health.</p></div>
+        <button class="text-button" data-open="animals">View scored records ↗</button>
+      </div>
+      <div id="campaignAnimals" class="campaign-animals"></div>
+    </section>
+
+    <section class="panel integrity-panel">
+      <div class="eyebrow">ABUSE-FRICTION CONTROLS · NOT IDENTITY VERIFICATION</div>
+      <h2>What the public demo checks</h2>
+      <div class="integrity-grid">
+        <div><b>Session identity</b><span>A server-issued anonymous session is signed by the app; only an HMAC-derived identifier is stored with the event.</span></div>
+        <div><b>Duplicate and rate checks</b><span>One action of the same type per animal and session per 24 hours; 30 actions per session and 120 per network per day by default (configurable on deployment).</span></div>
+        <div><b>Honest boundary</b><span>Network limits deter simple automation but can affect shared networks and cannot stop determined bots, multiple browsers, or VPN rotation. A share action proves only that the share/clipboard flow completed, not that a post reached an audience.</span></div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ══════════ 05 · COSTS ══════════ -->
+  <section class="view" id="view-costs">
+    <div class="page-heading">
+      <div><div class="eyebrow">05 — LOW-COST DEPLOYMENT</div><h1>Cost per 1,000 users</h1>
+      <p>Adjust the assumptions to estimate hosting and model-inference cost beside a simulated sponsor-match scenario.</p></div>
+      <div class="heading-pill">EDITABLE SCENARIO</div>
+    </div>
+    <div class="simulation-banner"><b>Planning scenario, not a measured bill</b><span>No production host is deployed and no sponsor revenue is verified. Inference has no separate API fee in this classical model; its CPU cost is part of hosting.</span></div>
+
+    <div class="cost-layout">
+      <section class="panel cost-input-panel">
+        <div class="eyebrow">YOUR ASSUMPTIONS</div><h2>Set a monthly scenario</h2>
+        <div class="cost-inputs">
+          <label>Hosting per month (USD)<input type="number" id="costHosting" min="0" step="0.01" value="20"></label>
+          <label>Monthly active users<input type="number" id="costMonthlyUsers" min="1" step="1" value="1000"></label>
+          <label>Model inferences per 1,000 users<input type="number" id="costInferenceRuns" min="0" step="1" value="1000"></label>
+          <label>Inference fee per 1,000 calls (USD)<input type="number" id="costInferenceFee" min="0" step="0.01" value="0"></label>
+          <label>Engaged users (%)<input type="number" id="costEngagementRate" min="0" max="100" step="0.1" value="5"></label>
+          <label>Actions per engaged user<input type="number" id="costActions" min="0" step="0.1" value="2"></label>
+          <label>Average points per action<input type="number" id="costPoints" min="0" step="0.1" value="3"></label>
+        </div>
+      </section>
+      <section class="panel cost-results-panel">
+        <div class="eyebrow">PER 1,000 MONTHLY USERS</div><h2>Estimated operating picture</h2>
+        <div class="cost-result-list">
+          <div><span>Hosting allocation</span><b id="costHostingResult">—</b></div>
+          <div><span>Inference estimate</span><b id="costInferenceResult">—</b></div>
+          <div class="cost-total"><span>Total operating cost</span><b id="costTotalResult">—</b></div>
+          <div><span>Simulated sponsor match</span><b id="costFundingResult">—</b></div>
+          <div class="cost-total"><span>Scenario difference</span><b id="costDifferenceResult">—</b></div>
+        </div>
+        <div class="allocation-hint"><span class="hint-icon">§</span><span id="costFormula">Estimates update from the assumptions on this page and the current sponsor match rate.</span></div>
+      </section>
+    </div>
+
+    <section class="panel formula-panel">
+      <div class="eyebrow">TRANSPARENT MATH</div><h2>How the estimate is calculated</h2>
+      <div class="formula-grid">
+        <div><b>1</b><strong>Hosting / users</strong><span>Monthly hosting cost ÷ monthly active users × 1,000.</span></div>
+        <div><b>2</b><strong>Inference fees</strong><span>Model calls per 1,000 users ÷ 1,000 × fee per 1,000 calls.</span></div>
+        <div><b>3</b><strong>Match scenario</strong><span>Engaged users × actions × points × current simulated match rate.</span></div>
+        <div><b>4</b><strong>Difference</strong><span>Scenario match estimate minus operating cost; not verified revenue or a real fundraising result.</span></div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ══════════ 06 · ALLOCATION ══════════ -->
+  <section class="view" id="view-allocation">
+    <div class="page-heading">
+      <div><div class="eyebrow">06 — TRANSPARENT DISTRIBUTION</div><h1>Allocation plan</h1>
+      <p>Every unit in the hypothetical sponsor pool is assigned against a priority score and a shelter-level funding cap.</p></div>
+      <div class="heading-pill">Illustrative sponsor pool</div>
+    </div>
+    <section class="panel allocation-history-panel">
+      <div class="panel-heading compact">
+        <div><div class="eyebrow">CURRENT PREVIEW</div><h2>Funding distribution</h2></div>
+        <button class="text-button" data-open="overview">Back to overview ↗</button>
+      </div>
+      <div id="fullAllocation" class="empty-plan"><b>No plan generated yet</b><span>Build a plan from the overview.</span></div>
+    </section>
+    <section class="panel formula-panel">
+      <div class="eyebrow">PRIORITY FORMULA</div><h2>How the ranking works</h2>
+      <div class="formula-grid">
+        <div><b>40%</b><strong>Supply urgency</strong><span>Food runway (60%) + medical runway (40%), scaled against 21 days.</span></div>
+        <div><b>35%</b><strong>Adoption risk</strong><span>Average imported or demo 100-day non-adoption risk.</span></div>
+        <div><b>15%</b><strong>Funding gap</strong><span>Unmet funding relative to the shelter's match cap.</span></div>
+        <div><b>10%</b><strong>Campaign reach</strong><span>Reach normalized against the workspace reference value.</span></div>
+      </div>
+      <p class="formula-note">This is a transparent MVP decision rule, not a learned donation model. Allocations are capped at the lower of each shelter's funding gap and match cap. Any unused pool is shown explicitly.</p>
+    </section>
+  </section>
+
+  <footer class="footer">
+    <span class="footer-mark">✦ MATCHMOMENT</span>
+    <span>Historical risk signal · transparent funding sandbox.</span>
+    <span>Public demo · v0.5</span>
+  </footer>
+</main>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script src="{{ url_for('static', filename='app.js') }}"></script>
