@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import base64
 import csv
 import hashlib
 import io
@@ -108,11 +109,36 @@ def _load_model_artifact(path: str, modified_ns: int) -> dict[str, Any]:
     return bundle
 
 
-def load_model_bundle() -> dict[str, Any] | None:
-    if not MODEL_PATH.is_file():
+MODEL_B64_PATH = BASE_DIR / "models" / "adoption_model.joblib.b64"
+MODEL_SHA256 = "0812c832428da85654eee2f04607678eb5c63d5cfb97189be25ffbf3fb79a48a"
+
+
+def _materialize_bundled_model() -> Path | None:
+    """Decode the base64 model shipped in the repo, verifying its checksum.
+
+    The artifact is stored as text so a plain `git clone` can score CSVs
+    immediately, without downloading PetFinder data or retraining.
+    """
+    if MODEL_PATH.is_file():
+        return MODEL_PATH
+    if not MODEL_B64_PATH.is_file():
         return None
-    stat = MODEL_PATH.stat()
-    return _load_model_artifact(str(MODEL_PATH), stat.st_mtime_ns)
+    raw = base64.b64decode(MODEL_B64_PATH.read_bytes(), validate=False)
+    if hashlib.sha256(raw).hexdigest() != MODEL_SHA256:
+        raise RuntimeError("Bundled model checksum mismatch; refusing to load it.")
+    MODEL_PATH.parent.mkdir(parents=True, exist_ok=True)
+    tmp = MODEL_PATH.with_suffix(".joblib.tmp")
+    tmp.write_bytes(raw)
+    tmp.replace(MODEL_PATH)
+    return MODEL_PATH
+
+
+def load_model_bundle() -> dict[str, Any] | None:
+    path = _materialize_bundled_model()
+    if path is None:
+        return None
+    stat = path.stat()
+    return _load_model_artifact(str(path), stat.st_mtime_ns)
 
 
 def init_db() -> None:

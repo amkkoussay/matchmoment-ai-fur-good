@@ -1,4 +1,7 @@
 """Small smoke tests for the bundled adoption-risk artifact."""
+import base64
+import hashlib
+import io
 from pathlib import Path
 import unittest
 
@@ -14,7 +17,13 @@ ROOT = Path(__file__).resolve().parents[1]
 class AdoptionModelSmokeTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.bundle = joblib.load(ROOT / "models" / "adoption_model.joblib")
+        model_path = ROOT / "models" / "adoption_model.joblib"
+        if model_path.is_file():
+            cls.bundle = joblib.load(model_path)
+        else:
+            raw = base64.b64decode((ROOT / "models" / "adoption_model.joblib.b64").read_bytes())
+            assert hashlib.sha256(raw).hexdigest() == "0812c832428da85654eee2f04607678eb5c63d5cfb97189be25ffbf3fb79a48a"
+            cls.bundle = joblib.load(io.BytesIO(raw))
 
     def test_artifact_matches_runtime_version(self):
         self.assertEqual(
