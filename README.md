@@ -14,15 +14,15 @@
 
 ## Model and evidence
 
-The artifact used for hosted inference was trained on the **2019 PetFinder Adoption Prediction** competition's historical tabular training data. The serialized model binary is not included in this GitHub source snapshot. It is external legacy data, **not** the starter dataset supplied by the new AI Fur Good hackathon. AI Fur Good's description allows external data, but the source competition's use terms still apply. The source CSV is not redistributed in this public project package.
+The artifact used for hosted inference was trained on the **2019 PetFinder Adoption Prediction** competition's historical tabular training data. The trained artifact is bundled as checksum-verified base64 text (`models/adoption_model.joblib.b64`); see the note at the end. It is external legacy data, **not** the starter dataset supplied by the new AI Fur Good hackathon. AI Fur Good's description allows external data, but the source competition's use terms still apply. The source CSV is not redistributed in this public project package.
 
 - Training rows: **14,993**.
 - Features: **19 numeric-coded tabular fields**.
 - Target: `AdoptionSpeed == 4`, treated by this project as not adopted within 100 days.
 - Model: `HistGradientBoostingClassifier`.
-- Stratified 80/20 held-out validation: **ROC-AUC 0.761**, **Average Precision 0.554**, **Brier score 0.166** on 2,999 historical holdout rows.
-- Highest-risk decile: **65.2%** of that decile had the positive label; the overall positive-class rate was **28.0%**.
-- The reproducible Notebook and `docs/model-validation-results.md` report pooled OOF checks: stratified 5-fold AUC **0.770**; `RescuerID` GroupKFold AUC **0.743**.
+- Stratified 80/20 held-out validation: **ROC-AUC 0.761**, **Average Precision 0.549**, **Brier score 0.167** on 2,999 historical holdout rows.
+- Highest-risk decile: **64.5%** of that decile had the positive label; the overall positive-class rate was **28.0%**.
+- The reproducible Notebook and `docs/model-validation-results.md` report pooled OOF checks: stratified 5-fold AUC **0.768**; `RescuerID` GroupKFold AUC **0.750** (regularized hyperparameters in `params.json`, selected on the grouped unseen-rescuer protocol; reproduce with `evaluate_groupkfold.py`).
 
 ### Domain shift and cold-start plan
 
@@ -38,20 +38,20 @@ That payer, partner, and payment path have **not** been validated or integrated 
 
 ## Run locally
 
-Requires Python **3.13**. The pinned versions match the serialized model artifact.
+Requires Python **3.13**. `requirements.lock` pins direct and transitive dependencies to the versions matching the serialized model artifact; `params.json` holds model, validation, and allocation parameters. See `docs/reproducibility.md`.
 
 ```bash
 python -m venv .venv
 # Windows: .venv\Scripts\activate
 # macOS/Linux: source .venv/bin/activate
 python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
+python -m pip install -r requirements.lock
 python app.py
 ```
 
 Open `http://127.0.0.1:5000`. A fresh SQLite database is created automatically. The database is deliberately not included in this package, so the six illustrative profiles are seeded on first launch.
 
-The trained model binary is intentionally not committed. The app can start without it, but model status will report unavailable and fresh-CSV scoring requires you to generate `models/adoption_model.joblib` from the permitted historical training data or run the Notebook first; see the binary note below.
+The trained artifact ships as `models/adoption_model.joblib.b64` and is decoded after checksum verification on first use, so fresh-CSV scoring works after a plain clone. Regenerating it from the permitted historical training data is documented in `docs/reproducibility.md`.
 
 For Windows, run `setup.cmd` once and then `run.cmd`.
 
@@ -88,7 +88,7 @@ Run:
 python -m unittest discover -s tests -v
 ```
 
-The tests cover the bundled model contract, fresh CSV inference, allocation caps, CSRF, disabled admin routes, session-level deduplication, unknown-shelter rejection, malformed feature rejection, and security headers.
+CI (`.github/workflows/ci.yml`) installs `requirements.lock` on Python 3.13 and runs the suite on every push and pull request. The tests cover the bundled model contract, checked-in parameters, fresh CSV inference, allocation caps, CSRF, disabled admin routes, session-level deduplication, unknown-shelter rejection, malformed feature rejection, and security headers.
 
 ## API
 
@@ -110,4 +110,4 @@ The tests cover the bundled model contract, fresh CSV inference, allocation caps
 
 This package includes a reproducible Notebook, a Writeup draft, and a 2:40 video storyboard. This GitHub repository is the public source release of MatchMoment v0.5. The live web demo is published at https://matchmoment-ai-fur-good.vercel.app and product screenshots were captured from that deployed demo. The reproducible Kaggle Notebook is included in `notebooks/` but is not yet published publicly on Kaggle (pending Kaggle phone verification). The final submission video has not been recorded yet. See `docs/competition-readiness.md` and `submission/WRITEUP_DRAFT.md` before final submission.
 
-> **Model artifact included:** `models/adoption_model.joblib.b64` is the trained 311 KB artifact stored as base64 text (SHA-256 `0812c832428da85654eee2f04607678eb5c63d5cfb97189be25ffbf3fb79a48a`). On first use the app verifies the checksum, decodes it to `models/adoption_model.joblib`, and scores CSVs immediately after a plain `git clone` — no Kaggle download or retraining needed. Regenerating it with `python train_real.py` remains possible but requires the historical PetFinder tabular training CSV, which is not redistributed here (see `real-data/README.md`). The AI-generated cover artwork `media/matchmoment-cover.png` (2.3 MB) is still not part of this source snapshot; `SHA256SUMS.txt` records the checksums of the original v0.5 package files.
+> **Model artifact included:** `models/adoption_model.joblib.b64` is the trained 207 KB artifact stored as base64 text (SHA-256 `cc775f6d80c5ab23827f675c2458988436076b778acd39b255380536efc4361f`). On first use the app verifies the checksum, decodes it to `models/adoption_model.joblib`, and scores CSVs immediately after a plain `git clone` — no Kaggle download or retraining needed. Regenerating it with `python train_real.py` remains possible but requires the historical PetFinder tabular training CSV, which is not redistributed here (see `real-data/README.md`). The AI-generated cover artwork `media/matchmoment-cover.png` (2.3 MB) is still not part of this source snapshot; `SHA256SUMS.txt` records the checksums of the original v0.5 package files.

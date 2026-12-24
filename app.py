@@ -21,6 +21,11 @@ from flask import Flask, jsonify, render_template, request, session
 from werkzeug.middleware.proxy_fix import ProxyFix
 import pandas as pd
 
+from project_config import load_params
+
+PARAMS = load_params()
+ALLOCATION_WEIGHTS = PARAMS["allocation_weights"]
+
 BASE_DIR = Path(__file__).resolve().parent
 DB_PATH = Path(os.environ.get("MATCHMOMENT_DB", BASE_DIR / "matchmoment.db"))
 DB_PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -110,7 +115,7 @@ def _load_model_artifact(path: str, modified_ns: int) -> dict[str, Any]:
 
 
 MODEL_B64_PATH = BASE_DIR / "models" / "adoption_model.joblib.b64"
-MODEL_SHA256 = "0812c832428da85654eee2f04607678eb5c63d5cfb97189be25ffbf3fb79a48a"
+MODEL_SHA256 = "cc775f6d80c5ab23827f675c2458988436076b778acd39b255380536efc4361f"
 
 
 def _materialize_bundled_model() -> Path | None:
@@ -317,7 +322,12 @@ def shelter_rows(conn: sqlite3.Connection) -> list[dict[str, Any]]:
         supply_score = 0.6 * food_urgency + 0.4 * medical_urgency
         gap_score = clamp(float(d["funding_gap"]) / max(float(d["match_cap"]), 1))
         d["supply_score"] = supply_score
-        d["priority_score"] = 0.40 * supply_score + 0.35 * d["avg_risk"] + 0.15 * gap_score + 0.10 * clamp(float(d["campaign_reach"]) / 1500)
+        d["priority_score"] = (
+            ALLOCATION_WEIGHTS["supply_runway_urgency"] * supply_score
+            + ALLOCATION_WEIGHTS["average_adoption_risk"] * d["avg_risk"]
+            + ALLOCATION_WEIGHTS["funding_gap"] * gap_score
+            + ALLOCATION_WEIGHTS["campaign_reach"] * clamp(float(d["campaign_reach"]) / 1500)
+        )
         d["priority_score"] = round(d["priority_score"], 4)
         result.append(d)
     return result

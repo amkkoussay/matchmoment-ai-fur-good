@@ -25,7 +25,7 @@
 
 النموذج مدرّب على 14,993 سجلًا تاريخيًا من مسابقة PetFinder Adoption Prediction لعام 2019، وليس على مجموعة بيانات AI Fur Good الجديدة. يتنبأ بتسمية `AdoptionSpeed == 4` كما عرّفها المشروع (عدم التبني خلال 100 يوم). لا يتنبأ بالتبرعات أو الطوارئ الطبية أو أثر الرعاية.
 
-نتائج الاختبار الداخلي: AUC = 0.761، وAverage Precision = 0.554، وBrier = 0.166. تحقق 5-fold أعاد AUC = 0.770، أما GroupKFold حسب `RescuerID` فأعاد AUC = 0.743. اقرأ `docs/model-validation-results.md` قبل استخدام الأرقام في التقديم.
+نتائج الاختبار الداخلي: AUC = 0.761، وAverage Precision = 0.549، وBrier = 0.167. تحقق 5-fold أعاد AUC = 0.768، أما GroupKFold حسب `RescuerID` فأعاد AUC = 0.750. اقرأ `docs/model-validation-results.md` قبل استخدام الأرقام في التقديم.
 
 ملف البيانات الخام غير موجود في الحزمة عمدًا. لإعادة التدريب، احصل عليه من مصدر Kaggle الأصلي بعد مراجعة شروطه وضع `train.csv` داخل `real-data/`، ثم نفّذ:
 

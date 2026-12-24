@@ -10,6 +10,8 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
+from project_config import load_params
+
 FEATURES = [
     "Type", "Age", "Breed1", "Breed2", "Gender", "Color1", "Color2", "Color3",
     "MaturitySize", "FurLength", "Vaccinated", "Dewormed", "Sterilized",
@@ -50,11 +52,19 @@ def prepare_features(frame: pd.DataFrame) -> pd.DataFrame:
     return data
 
 
-def build_pipeline(model_name: str = "logistic") -> Pipeline:
-    """Build one of the two evaluated classifiers."""
+def build_pipeline(model_name: str = "logistic", params: dict | None = None) -> Pipeline:
+    """Build one of the two evaluated classifiers from `params.json`."""
+    model_params = (params or load_params())["model"]
     preprocessor = ColumnTransformer(
         transformers=[
-            ("cat", OneHotEncoder(handle_unknown="ignore", min_frequency=20), CATEGORICAL),
+            (
+                "cat",
+                OneHotEncoder(
+                    handle_unknown="ignore",
+                    min_frequency=int(model_params["one_hot_min_frequency"]),
+                ),
+                CATEGORICAL,
+            ),
             (
                 "num",
                 Pipeline([
@@ -70,9 +80,19 @@ def build_pipeline(model_name: str = "logistic") -> Pipeline:
     if model_name == "logistic":
         # The supplied script used alpha=10, which LogisticRegression does not accept.
         # C is inverse regularization strength, so C=0.1 is the corresponding setting.
-        estimator = LogisticRegression(max_iter=2000, C=0.1)
+        logistic = model_params["logistic"]
+        estimator = LogisticRegression(
+            max_iter=int(logistic["max_iter"]), C=float(logistic["C"])
+        )
     elif model_name == "hist_gb":
-        estimator = HistGradientBoostingClassifier(random_state=42)
+        hist_gb = model_params["hist_gradient_boosting"]
+        estimator = HistGradientBoostingClassifier(
+            random_state=int(model_params["random_state"]),
+            learning_rate=float(hist_gb["learning_rate"]),
+            max_leaf_nodes=int(hist_gb["max_leaf_nodes"]),
+            min_samples_leaf=int(hist_gb["min_samples_leaf"]),
+            l2_regularization=float(hist_gb["l2_regularization"]),
+        )
     else:
         raise ValueError("model_name must be 'logistic' or 'hist_gb'.")
 
