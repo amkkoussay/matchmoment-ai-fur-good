@@ -9,3 +9,5 @@ real-data/*.csv
 outputs/
 notebooks/*.executed.ipynb
 *.log
+.venv-test/
+models/adoption_model.joblib
