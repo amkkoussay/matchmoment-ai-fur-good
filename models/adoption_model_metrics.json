@@ -102,13 +102,13 @@
   },
   "training_rows": 14993,
   "target": "AdoptionSpeed == 4 (not adopted within 100 days)",
-  "created_at": "2026-12-16T11:38:28.241129+00:00",
+  "created_at": "2026-12-24T14:03:38.916038+00:00",
   "validation_protocol": "stratified random 80/20 holdout; random_state=42",
   "validation": {
-    "roc_auc": 0.7612637574714926,
-    "average_precision": 0.5539952119403371,
-    "brier_score": 0.16625219487026813,
-    "top10_urgent_rate": 0.6521739130434783,
+    "roc_auc": 0.7613279957652352,
+    "average_precision": 0.5489515426389472,
+    "brier_score": 0.16678210651861913,
+    "top10_urgent_rate": 0.6454849498327759,
     "base_rate": 0.28009336445481825,
     "validation_rows": 2999
   },
@@ -124,16 +124,16 @@
     "logistic": {
       "roc_auc": 0.732293114096032,
       "average_precision": 0.502342528296499,
-      "brier_score": 0.1747332011737809,
+      "brier_score": 0.17473320117418148,
       "top10_urgent_rate": 0.5986622073578596,
       "base_rate": 0.28009336445481825,
       "validation_rows": 2999
     },
     "hist_gb": {
-      "roc_auc": 0.7612637574714926,
-      "average_precision": 0.5539952119403371,
-      "brier_score": 0.16625219487026813,
-      "top10_urgent_rate": 0.6521739130434783,
+      "roc_auc": 0.7613279957652352,
+      "average_precision": 0.5489515426389472,
+      "brier_score": 0.16678210651861913,
+      "top10_urgent_rate": 0.6454849498327759,
       "base_rate": 0.28009336445481825,
       "validation_rows": 2999
     }
@@ -145,7 +145,7 @@
   "data_scope_note": "Validation is internal to this historical dataset. It is not external validation on current shelters, modern adoption inventory, Tunisian shelters, donor behaviour, or fundraising outcomes.",
   "target_scope_note": "The model estimates the historical label AdoptionSpeed == 4 (project interpretation: not adopted within 100 days). It does not predict donations, medical urgency, or intervention effects.",
   "environment": {
-    "python": "3.13.5",
+    "python": "3.12.3",
     "numpy": "2.3.5",
     "pandas": "2.2.3",
     "scikit_learn": "1.8.0"
