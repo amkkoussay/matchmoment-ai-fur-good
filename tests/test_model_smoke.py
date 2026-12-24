@@ -22,7 +22,7 @@ class AdoptionModelSmokeTests(unittest.TestCase):
             cls.bundle = joblib.load(model_path)
         else:
             raw = base64.b64decode((ROOT / "models" / "adoption_model.joblib.b64").read_bytes())
-            assert hashlib.sha256(raw).hexdigest() == "0812c832428da85654eee2f04607678eb5c63d5cfb97189be25ffbf3fb79a48a"
+            assert hashlib.sha256(raw).hexdigest() == "cc775f6d80c5ab23827f675c2458988436076b778acd39b255380536efc4361f"
             cls.bundle = joblib.load(io.BytesIO(raw))
 
     def test_artifact_matches_runtime_version(self):
