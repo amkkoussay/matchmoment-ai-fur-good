@@ -22,6 +22,6 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r requirements.lock
       - name: Byte-compile sources
-        run: python -m compileall -q app.py model_utils.py project_config.py train_real.py evaluate_groupkfold.py tests
+        run: python -m compileall -q app.py model_utils.py project_config.py train_real.py evaluate_groupkfold.py allocation_study.py tests
       - name: Run tests
         run: python -m unittest discover -s tests -v
