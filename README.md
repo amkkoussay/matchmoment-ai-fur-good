@@ -7,7 +7,7 @@
 ## What works in this build
 
 1. **Fresh-input ML inference.** Upload a CSV with the 19 PetFinder tabular features. Its `HistGradientBoostingClassifier` scores each row and stores the output against one of the six fictional Malaysian demo profiles. The app returns a downloadable result CSV.
-2. **Transparent prioritization.** The allocator combines supply-runway urgency (40%), average adoption risk (35%), funding gap (15%), and campaign reach (10%). It shows allocations under each profile's cap and displays any unused pool. This is a product rule, not a learned donation model.
+2. **Transparent prioritization.** The allocator combines supply-runway urgency (40%), average adoption risk (35%), funding gap (15%), and campaign reach (10%). It shows allocations under each profile's cap and displays any unused pool. This is a product rule, not a learned donation model. The capped proportional distribution is provably optimal for its stated objective (KKT-verified), and a labelled-synthetic robustness study (`allocation_study.py`, `docs/allocation-optimization.md`) found the 40/35/15/10 weights essentially optimal across six synthetic need regimes — held-out mean regret 1.49% versus the need-aware optimum, tied with the searched optimum 35/40/15/10 — so the weights are kept, with Monte Carlo ranges showing how input-score noise moves each allocation. Synthetic study only: no real shelter or donation outcome is measured.
 3. **Community-engagement sandbox.** Visitors can save, share, or support an animal. The app deduplicates repeated actions, applies per-session and per-network limits, and calculates a simulated sponsor match within a fixed pool. No money moves.
 4. **Cost scenario calculator.** Hosting and inference assumptions are editable. Results are planning estimates only; no production hosting bill has been measured.
 5. **Public-demo protections.** Mutating management routes require a configured admin token and CSRF token; management actions are disabled when no admin token is configured. Uploads have size/row limits, unknown shelters are rejected, and demo animal IDs cannot be overwritten.
@@ -88,7 +88,7 @@ Run:
 python -m unittest discover -s tests -v
 ```
 
-CI (`.github/workflows/ci.yml`) installs `requirements.lock` on Python 3.13 and runs the suite on every push and pull request. The tests cover the bundled model contract, checked-in parameters, fresh CSV inference, allocation caps, CSRF, disabled admin routes, session-level deduplication, unknown-shelter rejection, malformed feature rejection, and security headers.
+CI (`.github/workflows/ci.yml`) installs `requirements.lock` on Python 3.13 and runs the suite on every push and pull request. The tests cover the bundled model contract, checked-in parameters, fresh CSV inference, allocation caps, allocator optimality (KKT/brute-force) and the synthetic weight/uncertainty study, CSRF, disabled admin routes, session-level deduplication, unknown-shelter rejection, malformed feature rejection, and security headers.
 
 ## API
 
